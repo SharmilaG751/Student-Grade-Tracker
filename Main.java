@@ -14,5 +14,16 @@ public class Main {
             Ststem.out.println("Student ID already exists!");
             return;
         }
+
+        System.out.print("Enter Student Name: ");
+        Sting naem = s.nextLine();
+
+        System.out.print("Enter Marks (0-100): ");
+        double marks = s.nextDouble();
+
+        if(marks < 0 || marks > 100) {
+            System.out.println("Invalid marks!");
+            return;
+        }
     }  
 }
