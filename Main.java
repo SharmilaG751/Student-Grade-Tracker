@@ -25,5 +25,49 @@ public class Main {
             System.out.println("Invalid marks!");
             return;
         }
+
+        students.add(new Student(id, name, marks));
+        System.out.println("Student added successfully!");
     }  
+
+    static Student findStudent(int id) {
+        for(Student s : students) {
+            if(s.getId() == id) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    static void displayStudents() {
+        if(students.isEmpty()) {
+            System.out.println("No student records found. ");
+            return;
+        }
+
+        System.out.println("\nID       Name              Marks");
+        System.out.println("---------------------------------------");
+        
+        for (Student s : students) {
+            s.disokay();
+        }
+    }
+
+    static void searchStudent() {
+        System.out.print("Enter Student ID : ");
+        int id = s.nextInt();
+
+        Student s = findStudent(id);
+
+        if(s != null) {
+            System.out.println("\nStudent Found: ");
+            System.out.println("ID: " +s.getId());
+            System.out.println("Name: " +s.getName());
+            System.out.println("Marks: " +s.getMarks());
+        }
+        else {
+            System.out.println("Student not found! ");
+        }
+    }
+    
 }
