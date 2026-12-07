@@ -69,5 +69,173 @@ public class Main {
             System.out.println("Student not found! ");
         }
     }
+
+    static void updateStudent() {
+        System.out.print("Enter Student ID: ");
+        int id = s.nextInt();
+        s.nextLine();
+        Student s = findStudent(id);
+        if(s == null) {
+            System.out.println("Student not found!");
+            return;
+        }
+
+        System.out.print("Enter New Name: ");
+        String name = s.nextLint();
+
+        System.out.print("Enter New Marks: ");
+        double marks = s.nextDouble();
+
+        if(marks < 0 || marks > 100) {
+            System.out.println("Invalid marks!");
+            return;
+        }
+
+        s.setName(name);
+        s.setMarks(marks);
+
+        System.out.println("Student record updated successfully!");
+
+    }
+
+    static void deleteStudent() {
+        System.out.print("Enter Student ID: ");
+        int id = s.nextInt();
+
+        Student s = findStudent(id);
+
+        if(s != null) {
+            students.remove(s);
+            System.out.println("Student deleted successfully!");
+        }
+        else{
+            System.out.println("Student not found!");
+        }
+    }
+
+    static void calculateAverage() {
+        if(students.isEmpty()) {
+            System.out.println("No student records available.");
+            return;
+        }
+
+        double total = 0;
+
+        for (Student s : students) {
+            total += s.getMarks();
+        }
+
+        double averae = total / students.size();
+
+        System.out.printf("Average Marks: %.2f%n", average);
+    }
+
+    static void highestLowest() {
+        if(students.isEmpty()) {
+            System.out.println("No student records available.");
+            return;
+        }
+
+        Student highest = students.get(0);
+        Student lowest = students.get(0);
+
+        for(Student s : students) {
+            if(s.getMarks() > highest.getMarks()) {
+                highest = s;
+            }
+
+            if(s.getMarks() < lowest.getMarks()) {
+                lowest = s;
+            }
+        }
+
+        System.out.println("\nHighest Scoring Student: ");
+        System.out.println(highest.getName() +" - " +highest.getMarks());
+
+        System.out.println("\nLowest Scoring Student: ");
+        System.out.println(lowest.getName() +" - " +lowest.getMarks());
     
+    }
+
+    static void summaryReport() {
+        if(students.isEmpty()) {
+            System.out.println("No student records available.");
+            return;
+        }
+
+        System.out.println("\n============= SUMMARY REPORT =============");
+
+        System.out.println("Total Students: " +students.size());
+
+        calculateAverage();
+        highestlowest();
+
+        System.out.println("==========================================");
+
+    }
+
+    public static void main(String[] args) {
+        int choice;
+
+        do{
+            System.out.println("\n===== STUDENT GRADE TRACKER =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. Display All Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Update Student");
+            System.out.println("5. Delete Student");
+            System.out.println("6. Calculate Average");
+            System.out.println("7. Highest and Lowest Marks");
+            System.out.println("8. Summary Report");
+            System.out.println("9. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = s.nextInt();
+
+            switch(choice) {
+                case 1:
+                    addStudent();
+                    break;
+
+                case 2:
+                    displayStudents();
+                    break;
+
+                case 3:
+                    searchStudent();
+                    break;
+
+                case 4:
+                    updateStudent();
+                    break;
+
+                case 5:
+                    deleteStudent();
+                    break;
+
+                case 6:
+                    calculateAverage();
+                    break;
+
+                case 7:
+                    highestLowest();
+                    break;
+
+                case 8:
+                    summaryReport();
+                    break;
+
+                case 9:
+                    System.out.println("Thank you for using Student Grade Tracker!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");     
+            }
+
+        }while(choice != 9);
+        
+        sc.close();
+
+        }
 }
