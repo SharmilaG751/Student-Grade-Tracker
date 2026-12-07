@@ -1,11 +1,11 @@
 public class Student {
-    private String name;
     private int id;
+    private String name;
     private double marks;
 
-    public Student(String name, int id, double marks) {
-        this.name = name;
+    public Student(int id, String name, double marks) {
         this.id = id;
+        this.name = name;
         this.marks = marks;
     }
 
