@@ -1,13 +1,35 @@
 public class Student {
     private String name;
-    private int age;
-    private String major;
+    private int id;
+    private double marks;
 
-    public Student(String name, int age, String major) {
+    public Student(String name, int id, double marks) {
         this.name = name;
-        this.age = age;
-        this.major = major;
+        this.id = id;
+        this.marks = marks;
     }
 
-    
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getMarks() {
+        return marks;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
+
+    public void  display() {
+        System.out.printf("%-10d %-20s %-10.2f%n", id, name, marks);
+    }
 }
